@@ -21,7 +21,6 @@ export default defineConfig({
   })],
   redirects: {
     "/api/rss.xml": "/rss.xml",
-    "/memos": "/writings?filter=memos",
   },
 
   vite: {

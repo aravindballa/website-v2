@@ -1,0 +1,133 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import { getCollection } from "astro:content";
+import {
+  calculateReadingTime,
+  formatReadingTime,
+} from "../../utils/readingTime";
+import { truncateHtml } from "../../utils/truncateHtml";
+
+export const prerender = true;
+
+const PREVIEW_CHARS = 400;
+
+const memos = (
+  await getCollection("memos", ({ data }) => data.published !== false)
+).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+function tagsOf(memo: (typeof memos)[number]): string[] {
+  return (memo.data.tags ?? "").split(",").map((t) => t.trim()).filter(Boolean);
+}
+
+const allTags = [...new Set(memos.flatMap(tagsOf))].sort();
+
+function formatDate(date: Date): string {
+  return new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(date);
+}
+
+const filterClasses =
+  "px-4 py-2 rounded-lg border border-[var(--border)] hover:bg-[var(--surface)] transition-colors";
+---
+
+<Layout title="Memos">
+  <Breadcrumb crumbs={[{ label: "Aravind Balla", href: "/" }]} />
+  <div class="space-y-12">
+    <div>
+      <h1 class="text-4xl font-bold font-heading mb-6">Memos</h1>
+      <p class="text-lg text-[var(--muted)]">Short notes and thoughts on things that excite me.</p>
+    </div>
+
+    <div class="flex gap-2">
+      <a href="/writings/" class={`filter-btn ${filterClasses}`}>All</a>
+      <a href="/writings/?filter=writings" class={`filter-btn ${filterClasses}`}>Blog posts</a>
+      <a href="/memos/" class={`filter-btn active ${filterClasses}`} aria-current="page">Memos</a>
+    </div>
+
+    {allTags.length > 0 && (
+      <div class="flex flex-wrap gap-2">
+        {allTags.map((tag) => (
+          <button
+            data-tag={tag}
+            class="tag-btn px-3 py-1 rounded-full text-sm border border-[var(--border)] hover:bg-[var(--surface)] transition-colors"
+          >
+            {tag}
+          </button>
+        ))}
+      </div>
+    )}
+
+    <div class="space-y-6">
+      {
+        memos.map((memo) => {
+          const url = `/memos/${memo.id}`;
+          const preview = truncateHtml(memo.rendered?.html ?? "", PREVIEW_CHARS);
+          const tags = tagsOf(memo);
+          return (
+            <article class="memo-card rounded-lg border border-[var(--border)] p-6" data-tags={tags.join(",")}>
+              <h2 class="text-xl font-semibold font-heading mb-2">
+                <a href={url} class="hover:text-[var(--accent)] transition-colors">
+                  {memo.data.title}
+                </a>
+              </h2>
+              <div class="flex flex-wrap items-center text-sm text-[var(--muted)] mb-4">
+                <time datetime={memo.data.date.toISOString()}>
+                  {formatDate(memo.data.date)}
+                </time>
+                <span class="mx-2">·</span>
+                <span>{formatReadingTime(calculateReadingTime(memo.body || ""))}</span>
+                {tags.length > 0 && (
+                  <>
+                    <span class="mx-2">·</span>
+                    <span class="flex gap-1">
+                      {tags.map((tag) => (
+                        <span class="px-1.5 py-0.5 bg-[var(--surface)] rounded text-xs">{tag}</span>
+                      ))}
+                    </span>
+                  </>
+                )}
+              </div>
+              <div class="prose dark:prose-invert max-w-none" set:html={preview.html} />
+              {preview.truncated && (
+                <a href={url} class="inline-block mt-4 text-[var(--accent)] hover:underline">
+                  Read more →
+                </a>
+              )}
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const tagButtons = document.querySelectorAll<HTMLButtonElement>(".tag-btn");
+  const memoCards = document.querySelectorAll<HTMLElement>(".memo-card");
+  let activeTag = new URLSearchParams(window.location.search).get("tag");
+
+  function applyTagFilter() {
+    tagButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.tag === activeTag));
+    memoCards.forEach((card) => {
+      card.hidden = !!activeTag && !(card.dataset.tags ?? "").split(",").includes(activeTag);
+    });
+
+    const url = new URL(window.location.href);
+    if (activeTag) url.searchParams.set("tag", activeTag);
+    else url.searchParams.delete("tag");
+    window.history.replaceState({}, "", url.toString());
+  }
+
+  tagButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeTag = activeTag === btn.dataset.tag ? null : (btn.dataset.tag ?? null);
+      applyTagFilter();
+    });
+  });
+
+  applyTagFilter();
+</script>

@@ -19,7 +19,7 @@ No lint or test scripts configured.
 ### Rendering modes
 
 - **SSR (default)**: `/`, `/writings/`, `/bookshelf/`, `/talks/`, `/rss.xml`
-- **Prerendered (static)**: `/writings/[slug]`, `/memos/[slug]` — set via `export const prerender = true`
+- **Prerendered (static)**: `/memos/`, `/writings/[slug]`, `/memos/[slug]` — set via `export const prerender = true`
 - **On-demand SSR**: `/bookshelf/[slug]` — reads Readwise highlights from KV
 
 ### Content collections
