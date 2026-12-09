@@ -1,5 +1,9 @@
 import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import mdxRenderer from '@astrojs/mdx/server.js';
+
+export const prerender = true;
 
 export async function GET(context) {
   // Get all published writings and memos
@@ -14,13 +18,18 @@ export async function GET(context) {
   const allPosts = [...publishedWritings, ...publishedMemos]
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
+  const container = await AstroContainer.create();
+  container.addServerRenderer({ name: 'astro:jsx', renderer: mdxRenderer });
+
   return rss({
     title: 'Aravind Balla',
     description: 'Personal website of Aravind Balla - Full-stack developer, writer, and indie hacker',
     site: context.site,
-    items: allPosts.map((post) => {
+    items: await Promise.all(allPosts.map(async (post) => {
       const isMemo = post.collection === 'memos';
       const postUrl = isMemo ? `/memos/${post.id}` : `/writings/${post.id}`;
+      const { Content } = await render(post);
+      const html = await container.renderToString(Content);
       
       return {
         title: post.data.title,
@@ -28,7 +37,8 @@ export async function GET(context) {
         description: post.data.description || 'Read the full post for more details.',
         link: postUrl,
         categories: post.data.tags ? post.data.tags.split(',').map(tag => tag.trim()) : [],
+        content: html.replace(/(href|src)="\/(?!\/)/g, `$1="${context.site.origin}/`),
       };
-    }),
+    })),
   });
 }
