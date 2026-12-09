@@ -180,18 +180,18 @@ function bannerUrl(postId: string, banner: string) {
                           </p>
                         )}
 
-                      <div class="flex items-center text-sm text-[var(--muted)]">
-                        <time datetime={post.data.date.toISOString()}>
+                      <div class="flex items-center text-sm text-[var(--muted)] whitespace-nowrap">
+                        <time datetime={post.data.date.toISOString()} class="shrink-0">
                           {formatDate(post.data.date)}
                         </time>
                         <span class="mx-2">·</span>
-                        <span>{formatReadingTime(readingTime)}</span>
+                        <span class="shrink-0">{formatReadingTime(readingTime)}</span>
                         {post.data.tags && post.data.tags.trim() && (
                           <>
                             <span class="mx-2">·</span>
-                            <div class="flex flex-wrap gap-1">
+                            <div class="card-tags flex min-w-0 gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-[fade]:[mask-image:linear-gradient(to_right,#000_calc(100%_-_24px),transparent)]">
                               {post.data.tags.split(",").map((tag) => (
-                                <span class="px-1.5 py-0.5 bg-[var(--surface)] rounded text-xs">
+                                <span class="shrink-0 px-1.5 py-0.5 bg-[var(--surface)] rounded text-xs">
                                   {tag.trim()}
                                 </span>
                               ))}
@@ -312,5 +312,19 @@ function bannerUrl(postId: string, banner: string) {
       activeTag = activeTag === tag ? null : tag;
       applyFilters();
     });
+  });
+
+  function updateTagFade(strip: HTMLElement) {
+    const hasMoreOnRight = strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 1;
+    strip.toggleAttribute("data-fade", hasMoreOnRight);
+  }
+
+  const tagStripObserver = new ResizeObserver((entries) => {
+    entries.forEach((entry) => updateTagFade(entry.target as HTMLElement));
+  });
+
+  document.querySelectorAll<HTMLElement>(".card-tags").forEach((strip) => {
+    strip.addEventListener("scroll", () => updateTagFade(strip), { passive: true });
+    tagStripObserver.observe(strip);
   });
 </script>
