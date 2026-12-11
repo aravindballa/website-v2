@@ -2,6 +2,8 @@ import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import cloudflare from "@astrojs/cloudflare";
 import pagefind from "astro-pagefind";
+import { unified } from "@astrojs/markdown-remark";
+import { rehypeTweetEmbed } from "./src/utils/tweets/rehype.ts";
 
 import tailwindcss from "@tailwindcss/vite";
 
@@ -21,6 +23,10 @@ export default defineConfig({
   })],
   redirects: {
     "/api/rss.xml": "/rss.xml",
+  },
+
+  markdown: {
+    processor: unified({ rehypePlugins: [rehypeTweetEmbed] }),
   },
 
   vite: {

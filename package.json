@@ -9,6 +9,7 @@
     "preview": "wrangler types && wrangler dev --local",
     "astro": "astro",
     "test:notion": "node --experimental-strip-types --test tests/notion.test.ts",
+    "test:tweets": "node --experimental-strip-types --test tests/tweets.test.ts",
     "notion:prepare-import": "node scripts/prepare-notion-import.mjs"
   },
   "dependencies": {

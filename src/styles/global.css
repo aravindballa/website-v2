@@ -155,3 +155,264 @@ h1, h2, h3, h4, h5, h6 {
 .pagefind-ui__result:last-child {
   border-bottom: none;
 }
+
+.tweet-embed {
+  max-width: 550px;
+  margin: 1.75rem auto;
+}
+
+.tweet-card {
+  padding: 1.125rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.tweet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tweet-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tweet-avatar {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.tweet-author-meta {
+  display: grid;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.tweet-author-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  overflow: hidden;
+  color: var(--headings);
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tweet-verified {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  color: var(--accent);
+}
+
+.tweet-author-handle,
+.tweet-replying-to,
+.tweet-date,
+.tweet-stats {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.tweet-brand {
+  display: inline-flex;
+  flex: none;
+  color: var(--headings);
+}
+
+.tweet-x-logo {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.tweet-replying-to {
+  margin-top: 0.9rem;
+}
+
+.tweet-body {
+  margin: 1rem 0;
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.tweet-link {
+  color: var(--accent);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.tweet-link:hover,
+.tweet-date:hover,
+.tweet-author:hover .tweet-author-name {
+  color: var(--accent-hover);
+}
+
+.tweet-media {
+  display: grid;
+  gap: 0.25rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+}
+
+.tweet-media-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tweet-media-2,
+.tweet-media-3,
+.tweet-media-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tweet-media-3 > :first-child {
+  grid-row: span 2;
+}
+
+.tweet-media-item {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--background);
+}
+
+.tweet-media-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 7rem;
+  max-height: 26rem;
+  object-fit: cover;
+}
+
+.tweet-media-1 .tweet-media-item img {
+  max-height: 32rem;
+}
+
+.tweet-video {
+  display: block;
+  width: 100%;
+  max-height: 32rem;
+  background: #000;
+  grid-column: 1 / -1;
+}
+
+.tweet-quote {
+  margin-top: 1rem;
+  padding: 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+}
+
+.tweet-quote-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.tweet-quote-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--headings);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tweet-quote-avatar {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.tweet-quote-open {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.tweet-quote-body {
+  margin: 0.65rem 0;
+  color: var(--foreground);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.tweet-quote-photo {
+  display: block;
+  overflow: hidden;
+  border-radius: 0.45rem;
+}
+
+.tweet-quote-photo img {
+  display: block;
+  width: 100%;
+  max-height: 16rem;
+  object-fit: cover;
+}
+
+.tweet-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+
+.tweet-date {
+  text-decoration: none;
+}
+
+.tweet-stats {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tweet-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tweet-like-icon,
+.tweet-reply-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (max-width: 480px) {
+  .tweet-card {
+    padding: 1rem;
+  }
+
+  .tweet-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
