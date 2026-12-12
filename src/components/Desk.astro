@@ -1,0 +1,56 @@
+<button
+  type="button"
+  class="relative block w-full aspect-[10/9] md:-mt-[13.333%] cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+  aria-label="Standing desk"
+  aria-pressed="false"
+  title="Raise desk"
+  data-desk
+>
+  <img
+    class="absolute bottom-0 w-full pointer-events-none"
+    src="/desk.webp"
+    width="1500"
+    height="1350"
+    alt="Bambu Lab A1, closed silver MacBook Pro, monitor, black ZSA Moonlander, Logitech MX Master 4 and Samson Q9U on a boom arm"
+  />
+  <canvas class="absolute bottom-0 size-full" aria-hidden="true"></canvas>
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-desk]");
+  if (button) {
+    const canvas = button.querySelector("canvas")!;
+    const poster = button.querySelector("img")!;
+    function showPoster(standing: boolean) {
+      poster.src = standing ? "/desk-standing.webp" : "/desk.webp";
+      poster.hidden = false;
+      canvas.hidden = true;
+    }
+
+    async function loadDesk() {
+      if (!canvas.getContext("webgl2", { alpha: true, antialias: true })) {
+        return showPoster;
+      }
+      const { renderDesk } = await import("../utils/desk");
+      const setStanding = renderDesk(canvas);
+      poster.hidden = true;
+      canvas.addEventListener("webglcontextlost", () => {
+        showPoster(button!.getAttribute("aria-pressed") === "true");
+        model = Promise.resolve(showPoster);
+      });
+      return setStanding;
+    }
+
+    let model: ReturnType<typeof loadDesk> | undefined;
+    const prepare = () => model ??= loadDesk().catch(() => showPoster);
+    button.addEventListener("pointerenter", prepare, { once: true });
+    button.addEventListener("focus", prepare, { once: true });
+    button.addEventListener("click", async () => {
+      const setStanding = await prepare();
+      const standing = button.getAttribute("aria-pressed") !== "true";
+      button.setAttribute("aria-pressed", String(standing));
+      button.title = standing ? "Lower desk" : "Raise desk";
+      setStanding(standing);
+    });
+  }
+</script>

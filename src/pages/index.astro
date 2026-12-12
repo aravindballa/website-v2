@@ -1,4 +1,5 @@
 ---
+import Desk from "../components/Desk.astro";
 import Layout from "../layouts/Layout.astro";
 import { getCollection } from "astro:content";
 import { calculateReadingTime, formatReadingTime } from "../utils/readingTime";
@@ -43,25 +44,28 @@ function formatDate(date: Date): string {
   <div class="space-y-16">
     <!-- Bio Section -->
     <section class="prose prose-lg dark:prose-invert max-w-none">
-      <div class="relative w-[150px] h-[150px] not-prose group mb-8" tabindex="0">
-        <img
-          src="/avatar-ascii.png"
-          alt="Aravind Balla"
-          class="w-full h-full rounded-full object-cover absolute inset-0 transition-opacity duration-500 group-hover:opacity-0 group-focus:opacity-0"
-        />
-        <img
-          src="/avatar.jpg"
-          alt="Aravind Balla"
-          class="w-full h-full rounded-full object-cover absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus:opacity-100"
-        />
+      <div class="not-prose grid items-center md:grid-cols-[27%_73%] mb-6">
+        <div>
+          <div class="relative size-24 group mb-5" tabindex="0">
+            <img
+              src="/avatar-ascii.png"
+              alt="Aravind Balla"
+              class="w-full h-full rounded-full object-cover absolute inset-0 transition-opacity duration-500 group-hover:opacity-0 group-focus:opacity-0"
+            />
+            <img
+              src="/avatar.jpg"
+              alt="Aravind Balla"
+              class="w-full h-full rounded-full object-cover absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus:opacity-100"
+            />
+          </div>
+          <h1 class="text-5xl md:text-6xl font-bold font-heading tracking-tight leading-none mb-4">
+            Aravind Balla
+          </h1>
+        </div>
+        <Desk />
       </div>
-      <h1 class="text-6xl font-bold font-heading tracking-tight mb-8">
-        Aravind Balla
-      </h1>
-      <p class="text-xl text-[var(--muted)] mb-4">
-        I'm a <span class="builder-tooltip-trigger inline-block relative cursor-default border-b-2 border-dotted border-[var(--muted)]">Builder<span class="builder-tooltip absolute bottom-full left-0 mb-2 px-3 py-1.5 text-sm rounded-lg bg-[var(--foreground)] text-[var(--background)] whitespace-nowrap opacity-0 pointer-events-none transition-all duration-200 translate-y-1">Full Stack Dev</span></span> from Hyderabad, India.
-      </p>
       <p class="text-xl text-[var(--muted)]">
+        I'm a <span class="builder-tooltip-trigger inline-block relative cursor-default border-b-2 border-dotted border-[var(--muted)]">Builder<span class="builder-tooltip absolute bottom-full left-0 mb-2 px-3 py-1.5 text-sm rounded-lg bg-[var(--foreground)] text-[var(--background)] whitespace-nowrap opacity-0 pointer-events-none transition-all duration-200 translate-y-1">Full Stack Dev</span></span> from Hyderabad, India.
         I currently work at <a
           href="https://paperpile.com/?welcome"
           class="text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline"
