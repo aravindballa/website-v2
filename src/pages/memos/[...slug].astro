@@ -35,6 +35,7 @@ function formatDate(date: Date): string {
   description={memo.data.description || `Read memo: ${memo.data.title} by Aravind Balla`}
   type="article"
   publishedTime={memo.data.date.toISOString()}
+  image={`/og/memos/${memo.id}.png`}
 >
   <Breadcrumb crumbs={[
     { label: 'Aravind Balla', href: '/' },

@@ -15,6 +15,7 @@ export default defineConfig({
   session: false,
   adapter: cloudflare({
     imageService: "passthrough",
+    prerenderEnvironment: "node",
   }),
   integrations: [mdx(), pagefind({
     indexConfig: {

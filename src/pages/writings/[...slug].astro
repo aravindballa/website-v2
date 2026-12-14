@@ -44,7 +44,7 @@ function bannerUrl(postId: string, banner: string) {
     `Read ${post.data.title} by Aravind Balla`}
   type="article"
   publishedTime={post.data.date.toISOString()}
-  image={post.data.banner || undefined}
+  image={`/og/writings/${post.id}.png`}
 >
   <Breadcrumb crumbs={[
     { label: 'Aravind Balla', href: '/' },

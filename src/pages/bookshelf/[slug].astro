@@ -6,6 +6,7 @@ import Layout from "../../layouts/Layout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import { getCollection, render } from "astro:content";
 import {
+  bookSlug,
   getReadwiseLibrary,
   type ReadwiseHighlight,
   slugify,
@@ -79,9 +80,20 @@ if (!bookData) {
 const sortedHighlights = [...(highlights ?? [])].sort(
   (a, b) => (a.location ?? 0) - (b.location ?? 0),
 );
+
+const ogBookSlug = bookData.id
+  ? bookSlug({ title: bookData.title, id: bookData.id })
+  : slug;
+const ogDescription =
+  bookData.description ||
+  `Reading highlights from ${bookData.title}${bookData.author ? ` by ${bookData.author}` : ''}`;
 ---
 
-<Layout title={bookData.title} description={bookData.description}>
+<Layout
+  title={bookData.title}
+  description={ogDescription}
+  image={`/og/bookshelf/${ogBookSlug}.png`}
+>
   <div class:list={{ "[&>nav]:mb-0": !!readwiseMatch }}>
     <Breadcrumb
       crumbs={[

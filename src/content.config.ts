@@ -52,6 +52,7 @@ const bookshelfCollection = defineCollection({
     description: z.string().optional(),
     author: z.string().optional(),
     rating: z.number().optional(),
+    cover: z.string().optional(),
   }),
 });
 

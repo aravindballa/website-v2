@@ -42,7 +42,7 @@ async function readwiseGet<T>(url: string, token: string): Promise<T> {
   return response.json() as Promise<T>;
 }
 
-async function fetchBooks(token: string): Promise<ReadwiseBook[]> {
+export async function fetchBooks(token: string): Promise<ReadwiseBook[]> {
   const books: ReadwiseBook[] = [];
   let url: string | null = 'https://readwise.io/api/v2/books/?category=books&page_size=1000';
   while (url) {
@@ -104,6 +104,10 @@ export function slugify(text: string): string {
     .replace(/[^\w\s-]/g, '') // Remove special characters
     .replace(/[\s_-]+/g, '-') // Replace spaces, underscores, and dashes with single dash
     .replace(/^-+|-+$/g, ''); // Remove leading/trailing dashes
+}
+
+export function bookSlug(book: Pick<ReadwiseBook, 'title' | 'id'>): string {
+  return `${slugify(book.title)}-${book.id}`;
 }
 
 export function formatDate(dateString: string): string {
