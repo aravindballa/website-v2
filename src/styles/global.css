@@ -3,8 +3,28 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Funnel Sans', sans-serif;
+  --font-sans: 'Aravind Ink', 'Funnel Sans', sans-serif;
+  --font-plain: 'Funnel Sans', sans-serif;
   --font-heading: 'Funnel Display', sans-serif;
+}
+
+html[data-font='plain'] {
+  --font-sans: var(--font-plain);
+}
+
+input,
+textarea,
+select {
+  font-family: var(--font-plain);
+}
+
+@font-face {
+  font-family: 'Aravind Ink';
+  src: url('/fonts/AravindInk-Regular.woff2') format('woff2');
+  size-adjust: 112%;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
@@ -415,4 +435,15 @@ h1, h2, h3, h4, h5, h6 {
     flex-direction: column;
     gap: 0.5rem;
   }
+}
+
+.font-toggle-plain {
+  font-family: var(--font-plain);
+}
+.font-toggle-ink {
+  font-family: 'Aravind Ink', var(--font-plain);
+}
+html:not([data-font='plain']) .font-toggle-ink,
+html[data-font='plain'] .font-toggle-plain {
+  display: none;
 }
